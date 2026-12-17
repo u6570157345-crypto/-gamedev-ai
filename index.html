@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="GAMEDEV AI: assistente per progettare videogiochi 2D e 3D.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GAMEDEV AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090b18;--panel:#151b32;--line:#30395d;--txt:#f5f6ff;--muted:#aab2d1;--blue:#6c8cff;--purple:#a56bff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#282052 0,transparent 42%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:820px;min-height:100vh;min-height:100dvh;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:11px;padding:16px 3px;border-bottom:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));font-size:23px}
+h1{font-size:17px;margin:0;letter-spacing:.7px}header p{font-size:12px;color:var(--muted);margin:3px 0 0}.status{margin-left:auto;font-size:11px;color:#75ddb1}
+main{flex:1;padding:18px 0 12px;display:flex;flex-direction:column;gap:13px}
+.hero{padding:17px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#191f3d,#19142f)}
+.hero h2{margin:0 0 7px;font-size:20px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.section-label{font-size:11px;color:var(--muted);margin:0 0 7px 3px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.quick button{min-height:44px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:#e4e8ff;font-size:12px;padding:9px}
+#chat{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.msg{max-width:90%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-top-left-radius:5px}
+.user{align-self:flex-end;background:linear-gradient(135deg,#405fcb,#7046b7);border-top-right-radius:5px}
+.composer{position:sticky;bottom:0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 20%)}
+.tools{display:flex;justify-content:space-between;align-items:center;padding:5px 3px 9px;color:var(--muted);font-size:11px;gap:8px}
+.tools button{background:none;color:#c4ccff;border:0;text-decoration:underline;font-size:11px;padding:7px 3px}
+.inputrow{display:flex;align-items:flex-end;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:7px}
+textarea{display:block;flex:1;min-width:0;min-height:42px;max-height:110px;resize:none;border:0;outline:0;background:transparent;color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:11px 5px}
+.iconbtn,.send{width:43px;height:43px;flex:0 0 43px;border:0;border-radius:13px;color:white}
+.iconbtn{background:#202849;font-size:18px}.send{background:linear-gradient(135deg,var(--blue),var(--purple));font-size:19px}
+button:active{transform:scale(.97)}button:focus-visible,textarea:focus-visible{outline:2px solid #9aabff;outline-offset:2px}
+#voiceStatus{text-align:center;color:var(--muted);font-size:11px;padding-top:7px;min-height:22px}
+.foot{text-align:center;color:#8189aa;font-size:10px;padding:4px 0 9px}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">🎮</div><div><h1>GAMEDEV AI</h1><p>Il tuo laboratorio per videogiochi</p></div><div class="status">● Demo locale</div></header>
+<main>
+<section class="hero"><h2>Ciao, sviluppatore! 👾</h2><p>Descrivi il gioco che vuoi creare. Questa prima versione funziona anche offline con risposte dimostrative; non è ancora collegata a un modello IA generativo.</p></section>
+<section><div class="section-label">PROVA UN'IDEA</div><div class="quick">
+<button type="button" data-prompt="Aiutami a progettare un platform 2D">🕹️ Platform 2D</button>
+<button type="button" data-prompt="Progettiamo un gioco di calcio 3D">⚽ Calcio 3D</button>
+<button type="button" data-prompt="Scrivi un esempio di movimento del personaggio in Godot">💻 Codice Godot</button>
+<button type="button" data-prompt="Come posso creare un nemico con intelligenza artificiale?">🤖 Nemici IA</button>
+</div></section>
+<section id="chat" aria-live="polite"><div class="msg bot">Ciao! Sono GAMEDEV AI. Puoi scrivere qui sotto e premere la freccia per inviare. Prova anche i pulsanti qui sopra.\n\nQuesta demo non usa abbonamenti o API a pagamento, ma le risposte sono preimpostate: il vero modello IA arriverà quando collegheremo un servizio o un modello eseguibile su un dispositivo/server.</div></section>
+</main>
+<section class="composer">
+<div class="tools"><button type="button" id="clear">Nuova conversazione</button><button type="button" id="voiceToggle">🔊 Risposte vocali: sì</button></div>
+<div class="inputrow"><button type="button" class="iconbtn" id="mic" aria-label="Detta un messaggio">🎙️</button><textarea id="input" rows="1" placeholder="Scrivi qui il tuo messaggio..." enterkeyhint="send"></textarea><button type="button" class="send" id="send" aria-label="Invia messaggio">➤</button></div>
+<div id="voiceStatus">Scrivi un messaggio e premi ➤. Su iPhone puoi anche dettare con il microfono della tastiera.</div><div class="foot">Prototipo gratuito · Nessun account richiesto · Risposte dimostrative</div>
+</section>
+</div>
+<script>
+(()=> {
+const chat=document.getElementById('chat'),input=document.getElementById('input'),status=document.getElementById('voiceStatus');let voice=true,rec=null;
+function add(t,c){let e=document.createElement('div');e.className='msg '+c;e.textContent=t;chat.appendChild(e);e.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function response(s){let t=s.toLowerCase();if(t.includes('godot')||t.includes('codice'))return "Per un personaggio 2D in Godot 4 puoi partire da CharacterBody2D. La logica di movimento legge gli input, aggiorna velocity e chiama move_and_slide(). Nel prossimo step possiamo scrivere uno script completo e spiegarlo riga per riga.";if(t.includes('calcio'))return "Per un gioco di calcio 3D: prima campo e telecamera, poi giocatore controllabile, palla con fisica, passaggi e tiri, infine portiere e avversari. Partiamo dal movimento del giocatore o dal pallone?";if(t.includes('platform')||t.includes('2d'))return "Per un platform 2D servono personaggio, gravità, salto, piattaforme, nemici e traguardo. Il primo prototipo sarà un livello piccolo con movimento e salto funzionanti.";if(t.includes('nemic')||t.includes('intelligenza artificiale'))return "Un nemico base può avere tre stati: pattuglia, inseguimento e attacco. Cambia stato in base alla distanza dal giocatore. Possiamo poi aggiungere percorsi e comportamenti più evoluti.";return "Bella idea! Per trasformarla in un gioco definiamo genere, visuale 2D/3D, obiettivo e controlli. Raccontami cosa deve poter fare il giocatore.";}
+function send(v){let s=(typeof v==='string'?v:input.value).trim();if(!s){status.textContent='Scrivi prima un messaggio.';input.focus();return;}add(s,'user');input.value='';input.style.height='42px';status.textContent='Messaggio ricevuto dalla demo.';let a=response(s);setTimeout(()=>{add(a,'bot');if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(a);u.lang='it-IT';speechSynthesis.speak(u);}},160);}
+document.getElementById('send').addEventListener('click',()=>send());
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+input.addEventListener('input',()=>{input.style.height='42px';input.style.height=Math.min(input.scrollHeight,110)+'px';});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
+document.getElementById('clear').addEventListener('click',()=>{chat.innerHTML='';add('Nuova conversazione! Che gioco progettiamo? 🎮','bot');status.textContent='Conversazione azzerata.';});
+document.getElementById('voiceToggle').addEventListener('click',e=>{voice=!voice;e.currentTarget.textContent='🔊 Risposte vocali: '+(voice?'sì':'no');if(!voice&&'speechSynthesis'in window)speechSynthesis.cancel();});
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;let mic=document.getElementById('mic');if(SR){rec=new SR();rec.lang='it-IT';rec.interimResults=false;rec.onstart=()=>status.textContent='Ti ascolto…';rec.onerror=()=>status.textContent='Microfono non disponibile: prova quello della tastiera.';rec.onresult=e=>send(e.results[0][0].transcript);mic.addEventListener('click',()=>{try{rec.start()}catch(e){status.textContent='Dettatura già attiva.';}});}else mic.addEventListener('click',()=>{status.textContent='Usa il microfono della tastiera iPhone/iPad per dettare.';input.focus();});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body></html>
