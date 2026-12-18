@@ -1,76 +1,173 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b18">
-<meta name="description" content="GAMEDEV AI: assistente per progettare videogiochi 2D e 3D.">
-<link rel="manifest" href="manifest.webmanifest">
-<title>GAMEDEV AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10172b"><link rel="manifest" href="manifest.webmanifest">
+<title>GAMEDEV AI — Game Builder</title>
 <style>
-:root{color-scheme:dark;--bg:#090b18;--panel:#151b32;--line:#30395d;--txt:#f5f6ff;--muted:#aab2d1;--blue:#6c8cff;--purple:#a56bff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#282052 0,transparent 42%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.app{max-width:820px;min-height:100vh;min-height:100dvh;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-header{display:flex;align-items:center;gap:11px;padding:16px 3px;border-bottom:1px solid var(--line)}
-.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--purple));font-size:23px}
-h1{font-size:17px;margin:0;letter-spacing:.7px}header p{font-size:12px;color:var(--muted);margin:3px 0 0}.status{margin-left:auto;font-size:11px;color:#75ddb1}
-main{flex:1;padding:18px 0 12px;display:flex;flex-direction:column;gap:13px}
-.hero{padding:17px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#191f3d,#19142f)}
-.hero h2{margin:0 0 7px;font-size:20px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.section-label{font-size:11px;color:var(--muted);margin:0 0 7px 3px}
-.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.quick button{min-height:44px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:#e4e8ff;font-size:12px;padding:9px}
-#chat{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
-.msg{max-width:90%;padding:12px 14px;border-radius:16px;font-size:14px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
-.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-top-left-radius:5px}
-.user{align-self:flex-end;background:linear-gradient(135deg,#405fcb,#7046b7);border-top-right-radius:5px}
-.composer{position:sticky;bottom:0;padding:9px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 20%)}
-.tools{display:flex;justify-content:space-between;align-items:center;padding:5px 3px 9px;color:var(--muted);font-size:11px;gap:8px}
-.tools button{background:none;color:#c4ccff;border:0;text-decoration:underline;font-size:11px;padding:7px 3px}
-.inputrow{display:flex;align-items:flex-end;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:7px}
-textarea{display:block;flex:1;min-width:0;min-height:42px;max-height:110px;resize:none;border:0;outline:0;background:transparent;color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:11px 5px}
-.iconbtn,.send{width:43px;height:43px;flex:0 0 43px;border:0;border-radius:13px;color:white}
-.iconbtn{background:#202849;font-size:18px}.send{background:linear-gradient(135deg,var(--blue),var(--purple));font-size:19px}
-button:active{transform:scale(.97)}button:focus-visible,textarea:focus-visible{outline:2px solid #9aabff;outline-offset:2px}
-#voiceStatus{text-align:center;color:var(--muted);font-size:11px;padding-top:7px;min-height:22px}
-.foot{text-align:center;color:#8189aa;font-size:10px;padding:4px 0 9px}
-@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root{--bg:#0b1020;--panel:#131c32;--panel2:#1a2742;--text:#eef3ff;--muted:#9cabc8;--accent:#7c5cff;--line:#2b3a5b;--good:#37d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);background:#10172b;position:sticky;top:0;z-index:5}
+.logo{font-weight:850;letter-spacing:.5px}.logo span{color:#a995ff}.top-actions{display:flex;gap:8px;align-items:center}
+button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 12px;font-weight:650;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent)}button.good{background:#146b56;border-color:#23866c}
+main{max-width:1200px;margin:auto;padding:16px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}
+h2{font-size:15px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.45}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool{padding:10px 5px;text-align:center;min-height:68px}.tool b{display:block;font-size:23px;margin-bottom:3px}.tool small{font-size:11px;color:var(--muted)}
+.side-section{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}.wide{width:100%;margin-top:7px}
+.workspace{display:flex;flex-direction:column;gap:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.toolbar .spacer{flex:1}
+.canvas-wrap{background:#080d19;border:1px solid var(--line);border-radius:15px;padding:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;max-height:62vh;aspect-ratio:16/9;background:#101b34;border-radius:9px;touch-action:none}
+.status{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;padding:2px 3px}
+.inspector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.inspector-grid label{font-size:11px;color:var(--muted)}input{width:100%;margin-top:4px;padding:8px;background:#0b1428;border:1px solid var(--line);border-radius:8px;color:var(--text)}
+.empty{color:var(--muted);font-size:13px}.mobile-hint{display:none}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}.tools{grid-template-columns:repeat(4,1fr)}.tool{min-height:60px}.tool b{font-size:20px}.side-section{margin-top:10px}.canvas-wrap{padding:6px}canvas{max-height:48vh}.inspector-grid{grid-template-columns:repeat(3,1fr)}header{padding:0 10px}.top-actions button{padding:8px}.mobile-hint{display:block}}
 </style>
 </head>
 <body>
-<div class="app">
-<header><div class="logo">🎮</div><div><h1>GAMEDEV AI</h1><p>Il tuo laboratorio per videogiochi</p></div><div class="status">● Demo locale</div></header>
+<header><div class="logo">🎮 GAMEDEV <span>AI</span> <small style="color:#9cabc8;font-weight:500">2.8</small></div><div class="top-actions"><button id="newBtn">Nuovo</button><button class="primary" id="saveBtn">Salva</button></div></header>
 <main>
-<section class="hero"><h2>Ciao, sviluppatore! 👾</h2><p>Descrivi il gioco che vuoi creare. Questa prima versione funziona anche offline con risposte dimostrative; non è ancora collegata a un modello IA generativo.</p></section>
-<section><div class="section-label">PROVA UN'IDEA</div><div class="quick">
-<button type="button" data-prompt="Aiutami a progettare un platform 2D">🕹️ Platform 2D</button>
-<button type="button" data-prompt="Progettiamo un gioco di calcio 3D">⚽ Calcio 3D</button>
-<button type="button" data-prompt="Scrivi un esempio di movimento del personaggio in Godot">💻 Codice Godot</button>
-<button type="button" data-prompt="Come posso creare un nemico con intelligenza artificiale?">🤖 Nemici IA</button>
-</div></section>
-<section id="chat" aria-live="polite"><div class="msg bot">Ciao! Sono GAMEDEV AI. Puoi scrivere qui sotto e premere la freccia per inviare. Prova anche i pulsanti qui sopra.\n\nQuesta demo non usa abbonamenti o API a pagamento, ma le risposte sono preimpostate: il vero modello IA arriverà quando collegheremo un servizio o un modello eseguibile su un dispositivo/server.</div></section>
-</main>
-<section class="composer">
-<div class="tools"><button type="button" id="clear">Nuova conversazione</button><button type="button" id="voiceToggle">🔊 Risposte vocali: sì</button></div>
-<div class="inputrow"><button type="button" class="iconbtn" id="mic" aria-label="Detta un messaggio">🎙️</button><textarea id="input" rows="1" placeholder="Scrivi qui il tuo messaggio..." enterkeyhint="send"></textarea><button type="button" class="send" id="send" aria-label="Invia messaggio">➤</button></div>
-<div id="voiceStatus">Scrivi un messaggio e premi ➤. Su iPhone puoi anche dettare con il microfono della tastiera.</div><div class="foot">Prototipo gratuito · Nessun account richiesto · Risposte dimostrative</div>
-</section>
+<aside class="panel">
+<h2>Oggetti della scena</h2>
+<div class="tools">
+<button class="tool" data-type="player"><b>🧑</b><small>Giocatore</small></button>
+<button class="tool" data-type="platform"><b>🟫</b><small>Piattaforma</small></button>
+<button class="tool" data-type="enemy"><b>👾</b><small>Nemico</small></button>
+<button class="tool" data-type="coin"><b>💎</b><small>Gemma</small></button>
+<button class="tool" data-type="goal"><b>🚪</b><small>Traguardo</small></button>
+<button class="tool" data-type="decoration"><b>🌳</b><small>Decorazione</small></button>
 </div>
+<div class="side-section"><h2>Livello · oggetti</h2><div id="sceneList" class="muted">Nessun oggetto</div><button class="wide" id="duplicateBtn">Duplica selezionato</button></div><div class="side-section"><h2>Proprietà oggetto</h2><div id="inspector" class="empty">Seleziona un oggetto nella scena per modificarlo.</div><button class="wide" id="deleteBtn">Elimina selezionato</button></div>
+<div class="side-section"><h2>Progetto</h2><label class="muted">Nome del gioco</label><input id="projectName" value="La mia avventura"><label class="muted" style="display:block;margin-top:9px">Tipo di gioco</label><select id="genreSelect" class="wide" style="margin-top:4px"><option value="platform">🧱 Platform</option><option value="adventure">🗺️ Avventura</option><option value="puzzle">🧩 Puzzle</option><option value="racing">🏎️ Corsa</option><option value="sports">⚽ Sport</option><option value="shooter">🚀 Arcade / Shooter</option></select><button class="wide" id="applyTemplate">Crea scena con questo modello</button><button class="wide" id="exportJson">Esporta progetto JSON</button><button class="wide" id="exportGame">Esporta gioco HTML</button><div class="muted" style="margin-top:8px">Il gioco esportato usa gli stessi oggetti che hai inserito nella scena.</div></div>
+</aside>
+<section class="workspace">
+<div class="panel toolbar"><button class="primary" id="editMode">✏️ Editor</button><button class="good" id="playMode">▶ Prova gioco</button><span class="spacer"></span><button id="undoBtn">↶ Annulla</button><button id="redoBtn">↷ Ripeti</button><button id="snapBtn">Griglia: ON</button><label style="font-size:12px;color:#9cabc8">Livello <select id="levelSelect" style="max-width:130px;padding:8px"></select></label><button id="addLevel">＋ Livello</button><button id="deleteLevel">Elimina livello</button><button id="resetView">Centra scena</button></div>
+<div class="canvas-wrap"><canvas id="scene" width="960" height="540"></canvas></div>
+<div class="panel"><div class="status"><span id="modeLabel">Modalità editor · Tocca un oggetto per selezionarlo</span><span id="countLabel">0 oggetti</span></div><div class="mobile-hint muted">Su telefono: aggiungi un oggetto dai pulsanti, poi trascinalo nella scena. In modalità gioco usa i pulsanti qui sotto.</div><div id="gameControls" style="display:none;gap:8px;justify-content:center;margin-top:10px"><button id="left">◀</button><button id="jump">⬆ SALTA</button><button id="right">▶</button></div></div>
+</section>
+</main>
 <script>
-(()=> {
-const chat=document.getElementById('chat'),input=document.getElementById('input'),status=document.getElementById('voiceStatus');let voice=true,rec=null;
-function add(t,c){let e=document.createElement('div');e.className='msg '+c;e.textContent=t;chat.appendChild(e);e.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function response(s){let t=s.toLowerCase();if(t.includes('godot')||t.includes('codice'))return "Per un personaggio 2D in Godot 4 puoi partire da CharacterBody2D. La logica di movimento legge gli input, aggiorna velocity e chiama move_and_slide(). Nel prossimo step possiamo scrivere uno script completo e spiegarlo riga per riga.";if(t.includes('calcio'))return "Per un gioco di calcio 3D: prima campo e telecamera, poi giocatore controllabile, palla con fisica, passaggi e tiri, infine portiere e avversari. Partiamo dal movimento del giocatore o dal pallone?";if(t.includes('platform')||t.includes('2d'))return "Per un platform 2D servono personaggio, gravità, salto, piattaforme, nemici e traguardo. Il primo prototipo sarà un livello piccolo con movimento e salto funzionanti.";if(t.includes('nemic')||t.includes('intelligenza artificiale'))return "Un nemico base può avere tre stati: pattuglia, inseguimento e attacco. Cambia stato in base alla distanza dal giocatore. Possiamo poi aggiungere percorsi e comportamenti più evoluti.";return "Bella idea! Per trasformarla in un gioco definiamo genere, visuale 2D/3D, obiettivo e controlli. Raccontami cosa deve poter fare il giocatore.";}
-function send(v){let s=(typeof v==='string'?v:input.value).trim();if(!s){status.textContent='Scrivi prima un messaggio.';input.focus();return;}add(s,'user');input.value='';input.style.height='42px';status.textContent='Messaggio ricevuto dalla demo.';let a=response(s);setTimeout(()=>{add(a,'bot');if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(a);u.lang='it-IT';speechSynthesis.speak(u);}},160);}
-document.getElementById('send').addEventListener('click',()=>send());
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-input.addEventListener('input',()=>{input.style.height='42px';input.style.height=Math.min(input.scrollHeight,110)+'px';});
-document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
-document.getElementById('clear').addEventListener('click',()=>{chat.innerHTML='';add('Nuova conversazione! Che gioco progettiamo? 🎮','bot');status.textContent='Conversazione azzerata.';});
-document.getElementById('voiceToggle').addEventListener('click',e=>{voice=!voice;e.currentTarget.textContent='🔊 Risposte vocali: '+(voice?'sì':'no');if(!voice&&'speechSynthesis'in window)speechSynthesis.cancel();});
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;let mic=document.getElementById('mic');if(SR){rec=new SR();rec.lang='it-IT';rec.interimResults=false;rec.onstart=()=>status.textContent='Ti ascolto…';rec.onerror=()=>status.textContent='Microfono non disponibile: prova quello della tastiera.';rec.onresult=e=>send(e.results[0][0].transcript);mic.addEventListener('click',()=>{try{rec.start()}catch(e){status.textContent='Dettatura già attiva.';}});}else mic.addEventListener('click',()=>{status.textContent='Usa il microfono della tastiera iPhone/iPad per dettare.';input.focus();});
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+(()=>{
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=960,H=540,grid=30;
+let objects=[],selected=null,mode='edit',drag=null,keys={},playerState=null,score=0,won=false,snap=true,history=[],future=[],levels=[],activeLevel=0,playLevelIndex=0,transitionLock=false,genre='platform';
+const defaults={
+ player:{x:90,y:390,w:34,h:48,color:'#65d9ff',label:'Giocatore'},
+ platform:{x:250,y:440,w:180,h:24,color:'#956b4b',label:'Piattaforma'},
+ enemy:{x:530,y:405,w:36,h:35,color:'#ff657a',label:'Nemico'},
+ coin:{x:400,y:330,w:25,h:25,color:'#ffd45c',label:'Gemma'},
+ goal:{x:820,y:360,w:42,h:80,color:'#9b83ff',label:'Traguardo'},
+ decoration:{x:690,y:390,w:52,h:60,color:'#45b77d',label:'Decorazione'}
+};
+function id(){return Math.random().toString(36).slice(2,9)}
+function checkpoint(){history.push(JSON.stringify(objects));if(history.length>60)history.shift();future=[];updateHistoryButtons()}
+function updateHistoryButtons(){$('undoBtn').disabled=!history.length;$('redoBtn').disabled=!future.length}
+function undo(){if(!history.length)return;future.push(JSON.stringify(objects));objects=JSON.parse(history.pop());selected=null;refresh();draw();updateHistoryButtons()}
+function redo(){if(!future.length)return;history.push(JSON.stringify(objects));objects=JSON.parse(future.pop());selected=null;refresh();draw();updateHistoryButtons()}
+function add(type){checkpoint();const d=defaults[type];const o={id:id(),type,...d,x:d.x+(Math.random()*40-20),y:d.y+(Math.random()*25-12)};objects.push(o);selected=o.id;refresh();draw()}
+function selectedObj(){return objects.find(o=>o.id===selected)}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#14284a');sky.addColorStop(1,'#10172b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(160,185,230,.10)';ctx.lineWidth=1;for(let x=0;x<=W;x+=grid){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=grid){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ if(mode==='play'){drawGame();return}
+ objects.forEach(o=>drawObject(o,o.id===selected));
+ ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='12px system-ui';ctx.fillText('SCENA 2D · 960 × 540',14,22);
+}
+function drawObject(o,sel){
+ ctx.save();ctx.fillStyle=o.color;ctx.strokeStyle=sel?'#ffffff':'rgba(255,255,255,.35)';ctx.lineWidth=sel?3:1;
+ if(o.type==='coin'){ctx.beginPath();ctx.arc(o.x+o.w/2,o.y+o.h/2,Math.min(o.w,o.h)/2,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff4bf';ctx.beginPath();ctx.arc(o.x+o.w/2,o.y+o.h/2,4,0,7);ctx.fill()}
+ else if(o.type==='player'){ctx.fillRect(o.x+7,o.y+17,o.w-14,o.h-17);ctx.beginPath();ctx.arc(o.x+o.w/2,o.y+10,10,0,7);ctx.fill();ctx.strokeRect(o.x+7,o.y+17,o.w-14,o.h-17)}
+ else if(o.type==='enemy'){ctx.beginPath();ctx.roundRect(o.x,o.y,o.w,o.h,8);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(o.x+8,o.y+10,5,5);ctx.fillRect(o.x+23,o.y+10,5,5)}
+ else if(o.type==='goal'){ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#fff';ctx.fillRect(o.x+8,o.y+8, o.w-16,8)}
+ else {ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeRect(o.x,o.y,o.w,o.h)}
+ if(sel){ctx.setLineDash([6,4]);ctx.strokeStyle='#bbaaff';ctx.strokeRect(o.x-5,o.y-5,o.w+10,o.h+10);ctx.setLineDash([])}
+ ctx.restore()
+}
+function drawGame(){
+ objects.forEach(o=>{if(o.type!=='player'&&o.type!=='coin'&&o.type!=='enemy')drawObject(o,false)});
+ if(!playerState){const p=objects.find(o=>o.type==='player')||{x:60,y:390,w:34,h:48};playerState={x:p.x,y:p.y,vx:0,vy:0,w:p.w,h:p.h,on:false}}
+ objects.filter(o=>o.type==='coin'&&!o.got).forEach(o=>drawObject(o,false));
+ objects.filter(o=>o.type==='enemy').forEach(o=>drawObject(o,false));
+ drawObject({...playerState,type:'player',color:'#65d9ff'},false);
+ ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText('Gemme: '+score,18,34);
+ if(won){ctx.fillStyle='rgba(5,10,20,.72)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 38px system-ui';ctx.fillText('HAI COMPLETATO TUTTI I LIVELLI!',95,260);ctx.font='20px system-ui';ctx.fillText('Torna in Editor per continuare a creare.',275,300)}
+}
+function refresh(){
+ $('countLabel').textContent=objects.length+' oggetti';
+ const o=selectedObj(),box=$('inspector');
+ $('sceneList').innerHTML=objects.length?objects.map(v=>`<button data-select="${v.id}" style="width:100%;margin:3px 0;text-align:left;${v.id===selected?'border-color:#a995ff':''}">${v.type==='player'?'🧑':v.type==='platform'?'🟫':v.type==='enemy'?'👾':v.type==='coin'?'💎':v.type==='goal'?'🚪':'🌳'} ${v.label||v.type}</button>`).join(''):'Nessun oggetto';
+ $('sceneList').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{selected=b.dataset.select;refresh();draw()});
+ if(!o){box.innerHTML='<div class="empty">Seleziona un oggetto nella scena per modificarlo.</div>';return}
+ box.innerHTML=`<div class="inspector-grid">
+ <label style="grid-column:span 3">Nome<input data-k="label" type="text" value="${String(o.label||o.type).replace(/"/g,'&quot;')}"></label>
+ <label>Posizione X<input data-k="x" type="number" value="${Math.round(o.x)}"></label>
+ <label>Posizione Y<input data-k="y" type="number" value="${Math.round(o.y)}"></label>
+ <label>Larghezza<input data-k="w" type="number" min="8" value="${Math.round(o.w)}"></label>
+ <label>Altezza<input data-k="h" type="number" min="8" value="${Math.round(o.h)}"></label>
+ <label style="grid-column:span 2">Colore<input data-k="color" type="color" value="${o.color}"></label></div>`;
+ box.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{checkpoint();o[inp.dataset.k]=['color','label'].includes(inp.dataset.k)?inp.value:Number(inp.value);refresh();draw()}));
+}
+function pointer(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+canvas.addEventListener('pointerdown',e=>{if(mode!=='edit')return;const p=pointer(e);const hit=[...objects].reverse().find(o=>p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h);selected=hit?.id||null;if(hit){checkpoint();drag={id:hit.id,dx:p.x-hit.x,dy:p.y-hit.y};}canvas.setPointerCapture(e.pointerId);refresh();draw()});
+canvas.addEventListener('pointermove',e=>{if(!drag||mode!=='edit')return;const p=pointer(e),o=objects.find(x=>x.id===drag.id);if(o){let nx=Math.max(0,Math.min(W-o.w,p.x-drag.dx)),ny=Math.max(0,Math.min(H-o.h,p.y-drag.dy));o.x=snap?Math.round(nx/grid)*grid:nx;o.y=snap?Math.round(ny/grid)*grid:ny;refresh();draw()}});
+canvas.addEventListener('pointerup',()=>{if(drag){drag=null;refresh();draw()}});canvas.addEventListener('pointercancel',()=>drag=null);
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{if(mode==='edit')add(b.dataset.type)});
+$('deleteBtn').onclick=()=>{if(!selected)return;checkpoint();objects=objects.filter(o=>o.id!==selected);selected=null;refresh();draw()};
+$('duplicateBtn').onclick=()=>{const o=selectedObj();if(!o)return;checkpoint();const copy={...o,id:id(),x:Math.min(W-o.w,o.x+grid),y:Math.min(H-o.h,o.y+grid),label:(o.label||o.type)+' copia'};objects.push(copy);selected=copy.id;refresh();draw()};
+$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
+$('snapBtn').onclick=()=>{snap=!snap;$('snapBtn').textContent='Griglia: '+(snap?'ON':'OFF')};
+$('editMode').onclick=()=>{mode='edit';$('gameControls').style.display='none';$('modeLabel').textContent='Modalità editor · Trascina gli oggetti per spostarli';refresh();draw()};
+function startGame(){captureLevel();mode='play';playLevelIndex=activeLevel;playerState=null;score=0;won=false;transitionLock=false;objects.forEach(o=>{delete o.got});$('gameControls').style.display='flex';$('modeLabel').textContent='Modalità gioco · Livello '+(playLevelIndex+1)+' · Raccogli le gemme e raggiungi la porta';draw()} 
+function advancePlayLevel(){if(transitionLock)return;transitionLock=true;if(playLevelIndex<levels.length-1){playLevelIndex++;objects=JSON.parse(JSON.stringify(levels[playLevelIndex].objects||[]));objects.forEach(o=>delete o.got);playerState=null;won=false;$('modeLabel').textContent='Livello '+(playLevelIndex+1)+' di '+levels.length+' · Continua!';setTimeout(()=>{transitionLock=false;draw()},650)}else{won=true;$('modeLabel').textContent='Hai completato tutti i livelli! 🎉'}}
+$('playMode').onclick=startGame;
+function captureLevel(){if(levels[activeLevel])levels[activeLevel].objects=JSON.parse(JSON.stringify(objects))}
+function refreshLevelSelect(){const sel=$('levelSelect');sel.innerHTML=levels.map((l,i)=>`<option value="${i}">${i+1}. ${String(l.name||'Livello').replace(/</g,'&lt;')}</option>`).join('');sel.value=String(activeLevel)}
+function save(){captureLevel();genre=$('genreSelect').value;localStorage.setItem('gamedev_project_v28',JSON.stringify({name:$('projectName').value,genre,activeLevel,levels}));localStorage.setItem('gamedev_project_v26',JSON.stringify({name:$('projectName').value,activeLevel,levels}));localStorage.setItem('gamedev_scene_v26',JSON.stringify({name:$('projectName').value,objects}));$('modeLabel').textContent='Progetto e livelli salvati su questo dispositivo ✓'}
+$('saveBtn').onclick=save;
+function switchLevel(index){captureLevel();activeLevel=Math.max(0,Math.min(levels.length-1,index));objects=JSON.parse(JSON.stringify(levels[activeLevel].objects||[]));selected=null;playerState=null;history=[];future=[];refreshLevelSelect();checkpoint();history=[];updateHistoryButtons();refresh();draw()}
+$('levelSelect').onchange=e=>switchLevel(Number(e.target.value));
+$('addLevel').onclick=()=>{captureLevel();levels.push({name:'Livello '+(levels.length+1),objects:[]});switchLevel(levels.length-1);$('modeLabel').textContent='Nuovo livello creato: aggiungi gli oggetti alla scena'};
+$('deleteLevel').onclick=()=>{if(levels.length<=1){alert('Deve esserci almeno un livello.');return}if(confirm('Eliminare questo livello?')){levels.splice(activeLevel,1);activeLevel=Math.max(0,activeLevel-1);objects=JSON.parse(JSON.stringify(levels[activeLevel].objects||[]));refreshLevelSelect();refresh();draw();save()}};
+
+$('newBtn').onclick=()=>{if(confirm('Creare un nuovo progetto? Gli oggetti non salvati andranno persi.')){objects=[];selected=null;playerState=null;levels=[{name:'Livello 1',objects:[]}];activeLevel=0;refreshLevelSelect();refresh();draw()}};
+$('resetView').onclick=draw;
+$('exportJson').onclick=()=>{captureLevel();download(JSON.stringify({name:$('projectName').value,genre:$('genreSelect').value,version:'2.8',activeLevel,levels},null,2),slug()+'-progetto.json','application/json')};
+function slug(){return ($('projectName').value||'gioco').toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+function download(data,name,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('exportGame').onclick=()=>{captureLevel();const data={name:$('projectName').value,genre:$('genreSelect').value,levels:levels.map(l=>({name:l.name,objects:(l.objects||[]).map(({id,...o})=>o)}))};const src=gameTemplate(data);download(src,slug()+'.html','text/html')};
+function gameTemplate(data){return `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(data.name)}</title><style>body{margin:0;background:#10172b;color:white;font:16px system-ui;text-align:center}canvas{width:min(96vw,960px);margin:2vh auto;background:#14284a;border-radius:12px;display:block;touch-action:none}button{padding:12px 22px;margin:4px;border:0;border-radius:10px;background:#7657ed;color:white;font-weight:bold}#message{min-height:26px}</style><h2>${escapeHtml(data.name)}</h2><p>Genere: ${escapeHtml(({platform:'Platform',adventure:'Avventura',puzzle:'Puzzle',racing:'Corsa',sports:'Sport',shooter:'Arcade / Shooter'}[data.genre]||'Platform'))}</p><p id="levelLabel"></p><canvas id="c" width="960" height="540"></canvas><div><button id="l">◀</button><button id="j">SALTA</button><button id="r">▶</button></div><p id="message">Raccogli le gemme e raggiungi la porta.</p><script>const LEVELS=${JSON.stringify(data.levels)};const c=document.querySelector('#c'),x=c.getContext('2d');let li=0,O=[],p,px=0,py=0,vy=0,dir=0,jump=false,coins=0,won=false,dead=false;function loadLevel(n){li=n;O=(LEVELS[li]?.objects||[]).map(o=>({...o,got:false}));p=O.find(o=>o.type==='player')||{x:60,y:390,w:34,h:48};px=p.x;py=p.y;vy=0;won=false;document.querySelector('#levelLabel').textContent='Livello '+(li+1)+' / '+LEVELS.length+' — '+(LEVELS[li]?.name||'');document.querySelector('#message').textContent='Raccogli le gemme e raggiungi la porta.'}function finishLevel(){if(won)return;won=true;if(li<LEVELS.length-1){document.querySelector('#message').textContent='Livello completato! Caricamento del prossimo…';setTimeout(()=>loadLevel(li+1),900)}else{document.querySelector('#message').textContent='Hai completato tutti i livelli! 🎉'}}function loop(){x.clearRect(0,0,960,540);x.fillStyle='#14284a';x.fillRect(0,0,960,540);O.filter(o=>!['player','coin','enemy'].includes(o.type)).forEach(o=>{x.fillStyle=o.color;x.fillRect(o.x,o.y,o.w,o.h)});O.filter(o=>o.type==='coin'&&!o.got).forEach(o=>{x.fillStyle=o.color;x.beginPath();x.arc(o.x+o.w/2,o.y+o.h/2,o.w/2,0,7);x.fill()});O.filter(o=>o.type==='enemy').forEach(o=>{x.fillStyle=o.color;x.fillRect(o.x,o.y,o.w,o.h)});if(!won){px=Math.max(0,Math.min(920,px+dir*4));vy+=.55;py+=vy;let onGround=false;O.filter(o=>o.type==='platform').forEach(o=>{if(px+30>o.x&&px<o.x+o.w&&py+48>=o.y&&py+48<=o.y+18&&vy>=0){py=o.y-48;vy=0;onGround=true}});if(py+48>490){py=442;vy=0;onGround=true}if(jump&&onGround)vy=-11;jump=false;O.filter(o=>o.type==='coin'&&!o.got).forEach(o=>{if(Math.abs(px-o.x)<28&&Math.abs(py-o.y)<35){o.got=true;coins++}});if(O.some(o=>o.type==='enemy'&&px<o.x+o.w&&px+30>o.x&&py<o.y+o.h&&py+48>o.y)){px=60;py=390;vy=0}const g=O.find(o=>o.type==='goal');if(g&&px+30>g.x&&px<g.x+g.w&&py+48>g.y)finishLevel()}x.fillStyle='#65d9ff';x.fillRect(px+7,py+17,20,31);x.beginPath();x.arc(px+17,py+10,10,0,7);x.fill();x.fillStyle='white';x.font='20px system-ui';x.fillText('Gemme: '+coins,20,30);requestAnimationFrame(loop)}document.querySelector('#l').onpointerdown=()=>dir=-1;document.querySelector('#r').onpointerdown=()=>dir=1;['l','r'].forEach(id=>{document.querySelector('#'+id).onpointerup=()=>dir=0;document.querySelector('#'+id).onpointerleave=()=>dir=0});document.querySelector('#j').onpointerdown=()=>jump=true;onkeydown=e=>{if(e.key==='ArrowLeft')dir=-1;if(e.key==='ArrowRight')dir=1;if(e.key===' '||e.key==='ArrowUp')jump=true};onkeyup=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')dir=0};loadLevel(0);loop();<\/script></html>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setDir(d){dir=d}
+$('left').onpointerdown=()=>setDir(-1);$('right').onpointerdown=()=>setDir(1);['left','right'].forEach(id=>$(id).onpointerup=()=>setDir(0));$('jump').onpointerdown=()=>{if(playerState&&playerState.on)playerState.vy=-12};
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(mode==='play'&&playerState){if(e.key==='ArrowLeft')playerState.vx=-4;if(e.key==='ArrowRight')playerState.vx=4;if((e.key===' '||e.key==='ArrowUp')&&playerState.on)playerState.vy=-12}});
+window.addEventListener('keyup',e=>{keys[e.key]=false;if(mode==='play'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))playerState.vx=0});
+function tick(){if(mode==='play'&&playerState&&!won){let p=playerState;p.vx=keys.ArrowLeft?-4:keys.ArrowRight?4:p.vx;p.x=Math.max(0,Math.min(W-p.w,p.x+p.vx));p.vy+=.55;p.y+=p.vy;p.on=false;objects.filter(o=>o.type==='platform').forEach(o=>{if(p.x+p.w>o.x&&p.x<o.x+o.w&&p.y+p.h>=o.y&&p.y+p.h<=o.y+18&&p.vy>=0){p.y=o.y-p.h;p.vy=0;p.on=true}});if(p.y+p.h>H-25){p.y=H-25-p.h;p.vy=0;p.on=true}
+ objects.filter(o=>o.type==='coin'&&!o.got).forEach(o=>{if(p.x<o.x+o.w&&p.x+p.w>o.x&&p.y<o.y+o.h&&p.y+p.h>o.y){o.got=true;score++}});
+ const goal=objects.find(o=>o.type==='goal');if(goal&&p.x+p.w>goal.x&&p.x<goal.x+goal.w&&p.y+p.h>goal.y)advancePlayLevel();
+ if(objects.some(o=>o.type==='enemy'&&p.x<o.x+o.w&&p.x+p.w>o.x&&p.y<o.y+o.h&&p.y+p.h>o.y)){p.x=60;p.y=390;p.vy=0}
+ draw()}requestAnimationFrame(tick)}
+const starter=()=>[{id:id(),...defaults.player},{id:id(),...defaults.platform,x:0,y:490,w:960,h:50},{id:id(),...defaults.platform,x:240,y:410,w:180,h:22},{id:id(),...defaults.coin,x:320,y:360},{id:id(),...defaults.enemy,x:580,y:455},{id:id(),...defaults.goal,x:850,y:410}];
+function makeTemplate(kind){const floor={id:id(),...defaults.platform,x:0,y:490,w:960,h:50};const player={id:id(),...defaults.player};const coin=(x,y)=>({id:id(),...defaults.coin,x,y});const enemy=(x,y)=>({id:id(),...defaults.enemy,x,y});const platform=(x,y,w=150)=>({id:id(),...defaults.platform,x,y,w,h:22});const goal={id:id(),...defaults.goal,x:850,y:410};
+ const layouts={
+ platform:[player,floor,platform(190,420),platform(430,350),platform(650,420),coin(250,370),coin(500,300),enemy(580,455),goal],
+ adventure:[player,floor,platform(140,420,190),platform(420,390,180),platform(670,420,130),coin(190,370),coin(470,340),coin(710,370),enemy(560,455),goal],
+ puzzle:[player,floor,platform(230,390,120),platform(480,330,120),platform(700,390,120),coin(280,340),coin(530,280),coin(750,340),goal],
+ racing:[player,floor,platform(180,450,180),platform(420,430,180),platform(660,450,180),coin(250,400),coin(500,380),coin(740,400),enemy(570,455),goal],
+ sports:[player,floor,platform(170,440,180),platform(430,400,180),platform(690,440,150),coin(260,390),coin(520,350),enemy(600,455),goal],
+ shooter:[player,floor,platform(170,410,170),platform(420,350,170),platform(680,410,150),coin(240,360),coin(490,300),enemy(570,455),enemy(760,455),goal]};return JSON.parse(JSON.stringify(layouts[kind]||layouts.platform));}
+$('applyTemplate').onclick=()=>{if(objects.length&&!confirm('Sostituire gli oggetti del livello corrente con il modello scelto?'))return;checkpoint();genre=$('genreSelect').value;objects=makeTemplate(genre);selected=null;levels[activeLevel].name=({platform:'Platform',adventure:'Avventura',puzzle:'Puzzle',racing:'Corsa',sports:'Sport',shooter:'Arcade / Shooter'}[genre]||'Livello')+' · Livello '+(activeLevel+1);captureLevel();refreshLevelSelect();refresh();draw();$('modeLabel').textContent='Modello '+$('genreSelect').selectedOptions[0].textContent+' applicato. Puoi modificare tutti gli oggetti.'};
+$('genreSelect').onchange=()=>{genre=$('genreSelect').value};
+try{
+ const project=localStorage.getItem('gamedev_project_v28')||localStorage.getItem('gamedev_project_v26');
+ if(project){const d=JSON.parse(project);levels=Array.isArray(d.levels)&&d.levels.length?d.levels:[];activeLevel=Math.min(d.activeLevel||0,Math.max(0,levels.length-1));$('projectName').value=d.name||'La mia avventura';genre=d.genre||'platform';$('genreSelect').value=genre;}
+ else {const old=localStorage.getItem('gamedev_scene_v25');if(old){const d=JSON.parse(old);$('projectName').value=d.name||'La mia avventura';levels=[{name:'Livello 1',objects:d.objects||starter()}]} }
+}catch{}
+if(!levels.length)levels=[{name:'Livello 1',objects:starter()}];
+objects=JSON.parse(JSON.stringify(levels[activeLevel].objects||[]));refreshLevelSelect();
+history=[];future=[];checkpoint();history=[];updateHistoryButtons();refresh();draw();tick();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
-</script>
-</body></html>
+</script></body></html>

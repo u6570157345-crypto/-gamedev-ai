@@ -1,0 +1,28 @@
+GAMEDEV AI 2.8 — scelta del genere e modelli di scena
+
+Include le funzioni del Game Builder 2D 2.7:
+- Oggetti selezionabili, spostabili, rinominabili e duplicabili.
+- Proprietà modificabili, annulla/ripeti e griglia.
+- Creazione, selezione, salvataggio e cancellazione dei livelli.
+- Passaggio automatico tra livelli in modalità Prova.
+- Punteggio gemme condiviso tra i livelli e schermata di completamento.
+- Esportazione JSON e gioco HTML multi-livello.
+
+Novità 2.8:
+- Scelta del tipo di gioco nel pannello Progetto: Platform, Avventura, Puzzle, Corsa, Sport e Arcade/Shooter.
+- Il pulsante “Crea scena con questo modello” prepara una scena iniziale diversa in base al genere scelto.
+- Il genere viene salvato nel progetto JSON e indicato nel gioco HTML esportato.
+- Le scene generate restano completamente modificabili nell'editor.
+
+NOTA IMPORTANTE SUI GENERI:
+Questa versione offre la scelta del genere e modelli di partenza diversi. Il motore di gioco sottostante è ancora un prototipo platform 2D: corsa, sport e shooter non hanno ancora controlli e regole specialistiche proprie. Le meccaniche dedicate ai singoli generi saranno sviluppate nelle prossime versioni.
+
+Aggiornamento GitHub Pages:
+1. Estrai lo ZIP.
+2. Carica nella root del repository index.html, manifest.webmanifest e sw.js.
+3. Sostituisci i file omonimi e fai Commit changes.
+4. Attendi il deploy di GitHub Pages e riapri la PWA. Se mostra ancora la vecchia versione, chiudi e riapri l'app o ricarica la pagina.
+
+Limiti attuali:
+- Salvataggi locali sul dispositivo/browser.
+- Prototipo 2D; IA generativa, backend multiutente, pagamenti e motore 3D non sono ancora integrati.

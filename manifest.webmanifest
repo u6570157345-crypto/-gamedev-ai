@@ -3,7 +3,7 @@
   "short_name": "GAMEDEV AI",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090b18",
-  "theme_color": "#090b18",
-  "description": "Assistente per progettare videogiochi 2D e 3D"
+  "background_color": "#0b1020",
+  "theme_color": "#10172b",
+  "icons": []
 }
